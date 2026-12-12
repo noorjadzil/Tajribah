@@ -3,80 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cilok — Uji Login & Database</title>
+  <meta name="theme-color" content="#f4f6f8">
+  <title>Tajribah — Papan Pesan</title>
   <style>
-    :root { color-scheme: light; --ink:#17212b; --muted:#667085; --line:#e5e7eb; --blue:#2457c5; --bg:#f5f7fb; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
-    .wrap { width:min(920px, calc(100% - 28px)); margin:36px auto; }
-    header { margin-bottom:22px; }
-    h1 { margin:0 0 5px; font-size:28px; }
-    .sub { color:var(--muted); margin:0; }
-    .card { background:white; border:1px solid var(--line); border-radius:16px; padding:22px; margin:16px 0; box-shadow:0 5px 20px #1822300a; }
-    h2 { font-size:18px; margin:0 0 14px; }
-    label { display:block; font-weight:600; margin:12px 0 6px; }
-    input, textarea { width:100%; border:1px solid #cfd5df; border-radius:9px; padding:11px 12px; font:inherit; background:#fff; }
-    textarea { min-height:78px; resize:vertical; }
-    button { border:0; border-radius:9px; padding:10px 15px; font:600 14px inherit; cursor:pointer; background:var(--blue); color:white; }
-    button.secondary { background:#edf2ff; color:#1d4299; }
-    button.danger { background:#fff0f0; color:#a32626; }
+    :root {
+      --page-bg: #f4f6f8;
+      --surface: #ffffff;
+      --ink: #202833;
+      --muted: #687381;
+      --line: #e4e8ed;
+      --primary: #263f5b;
+      --primary-hover: #1c3047;
+      --soft: #edf2f7;
+      --danger: #a52b2b;
+      --success: #176b3a;
+      --shadow: 0 8px 28px rgba(22, 34, 48, .06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--page-bg); color: var(--ink);
+      font: 15px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .2s ease;
+    }
+    .wrap { width: min(880px, calc(100% - 28px)); margin: 34px auto; }
+    header { margin-bottom: 22px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-mark {
+      width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+      color:white; background:var(--primary); font-weight:800; letter-spacing:.5px;
+    }
+    h1 { font-size:27px; line-height:1.2; margin:0; letter-spacing:-.5px; }
+    .subtitle { color:var(--muted); margin:6px 0 0; }
+    .card {
+      background:var(--surface); border:1px solid var(--line); border-radius:16px;
+      padding:22px; margin:16px 0; box-shadow:var(--shadow);
+    }
+    h2 { font-size:18px; margin:0 0 12px; }
+    label { display:block; font-weight:650; margin:13px 0 6px; }
+    input, textarea {
+      width:100%; border:1px solid #cbd3dc; border-radius:10px; padding:11px 12px;
+      font:inherit; color:var(--ink); background:white; outline:none;
+    }
+    input:focus, textarea:focus { border-color:#7189a4; box-shadow:0 0 0 3px #7189a422; }
+    textarea { min-height:105px; resize:vertical; }
+    button {
+      border:0; border-radius:10px; padding:10px 15px; font:650 14px system-ui,sans-serif;
+      cursor:pointer; color:white; background:var(--primary);
+    }
+    button:hover { background:var(--primary-hover); }
+    button.secondary { color:var(--primary); background:var(--soft); }
+    button.secondary:hover { background:#e2eaf2; }
     button:disabled { opacity:.55; cursor:not-allowed; }
-    .actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:15px; }
+    .actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
     .muted { color:var(--muted); font-size:13px; }
-    .status { padding:11px 13px; border-radius:10px; background:#f0f4ff; color:#24458c; margin:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
-    .status.error { background:#fff1f0; color:#a32626; }
-    .status.ok { background:#edf9f0; color:#176b35; }
+    .status {
+      padding:11px 13px; border-radius:10px; margin:12px 0;
+      background:#edf2f8; color:#29435f; overflow-wrap:anywhere;
+    }
+    .status.error { background:#fff0ef; color:var(--danger); }
+    .status.ok { background:#edf8f0; color:var(--success); }
     .hidden { display:none !important; }
-    .topline { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
-    .message { border:1px solid var(--line); border-radius:10px; padding:12px; margin:9px 0; }
-    .message small { display:block; color:var(--muted); margin-top:4px; }
-    code { background:#f1f3f6; padding:2px 5px; border-radius:5px; }
-    footer { color:var(--muted); font-size:12px; text-align:center; padding:18px 0 30px; }
+    .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .identity { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+    .role {
+      display:inline-flex; padding:3px 9px; border-radius:999px; font-size:12px;
+      font-weight:700; background:#eaf0f6; color:#29435f;
+    }
+    .role.admin { background:#eaf5ed; color:#176b3a; }
+    .message { border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin:10px 0; background:#fff; }
+    .message-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .message small { display:block; color:var(--muted); margin-top:7px; font-size:12px; }
+    .section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:23px 0 10px; }
+    .section-head h2 { margin:0; }
+    .empty { border:1px dashed #cbd3dc; color:var(--muted); border-radius:12px; padding:20px; text-align:center; }
+    .color-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    input[type="color"] { width:54px; height:42px; padding:4px; cursor:pointer; }
+    hr { border:0; border-top:1px solid var(--line); margin:19px 0; }
+    footer { text-align:center; color:var(--muted); font-size:12px; padding:18px 0 28px; }
+    @media (max-width:560px) {
+      .wrap { margin:22px auto; }
+      .card { padding:17px; }
+      h1 { font-size:24px; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header>
-      <h1>Cilok — Uji Login & Database</h1>
-      <p class="sub">Halaman percobaan untuk memastikan Firebase Authentication dan Realtime Database terhubung.</p>
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div>
+          <h1>Tajribah</h1>
+          <p class="subtitle">Papan pesan bersama</p>
+        </div>
+      </div>
     </header>
 
-    <div id="status" class="status">Memeriksa konfigurasi Firebase…</div>
+    <div id="status" class="status">Memeriksa koneksi Firebase…</div>
 
     <section id="loginCard" class="card">
-      <h2>Masuk</h2>
-      <p class="muted">Gunakan akun yang sudah dibuat di Firebase Authentication → Users.</p>
+      <h2>Masuk ke Tajribah</h2>
+      <p class="muted">Gunakan email dan password yang sudah terdaftar di Firebase Authentication.</p>
       <form id="loginForm">
         <label for="email">Email</label>
         <input id="email" type="email" autocomplete="username" required placeholder="nama@email.com">
         <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" required placeholder="Password akun Firebase">
-        <div class="actions"><button type="submit" id="loginBtn">Login</button></div>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Password">
+        <div class="actions"><button id="loginBtn" type="submit">Login</button></div>
       </form>
-      <p class="muted">Akun dibuat oleh admin melalui Firebase Console. Pendaftaran publik tidak disediakan pada halaman percobaan ini.</p>
     </section>
 
     <section id="appCard" class="card hidden">
       <div class="topline">
         <div>
-          <h2 style="margin-bottom:3px">Berhasil masuk</h2>
-          <div id="who" class="muted"></div>
+          <div class="identity">
+            <strong id="userEmail"></strong>
+            <span id="roleBadge" class="role">PETUGAS</span>
+          </div>
+          <div class="muted" id="roleDescription"></div>
         </div>
-        <button id="logoutBtn" class="secondary" type="button">Logout</button>
+        <button id="logoutBtn" class="secondary" type="button">Keluar</button>
       </div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-      <h2>Uji simpan data</h2>
-      <p class="muted">Pesan percobaan ini disimpan di jalur <code>/ujiPesan</code>, bukan di data transaksi utama.</p>
+
+      <hr>
+      <h2>Tulis Pesan</h2>
       <form id="messageForm">
         <label for="messageText">Pesan</label>
-        <textarea id="messageText" maxlength="500" required placeholder="Contoh: Tes koneksi database berhasil"></textarea>
-        <div class="actions"><button type="submit" id="saveBtn">Simpan ke Firebase</button><button type="button" id="refreshBtn" class="secondary">Muat ulang data</button></div>
+        <textarea id="messageText" maxlength="500" required placeholder="Tulis pesan di sini…"></textarea>
+        <div class="actions"><button id="saveBtn" type="submit">Kirim Pesan</button></div>
       </form>
-      <h2 style="margin-top:24px">Data percobaan</h2>
-      <div id="messages"><p class="muted">Belum ada data yang dimuat.</p></div>
+
+      <div class="section-head">
+        <h2>Pesan Terbaru</h2>
+        <button id="refreshBtn" class="secondary" type="button">Muat ulang</button>
+      </div>
+      <div id="messages"><div class="empty">Memuat pesan…</div></div>
+
+      <section id="adminSettings" class="hidden">
+        <hr>
+        <h2>Pengaturan Admin</h2>
+        <p class="muted">Hanya Admin yang dapat mengubah warna latar belakang aplikasi.</p>
+        <label for="backgroundColor">Warna background</label>
+        <div class="color-row">
+          <input id="backgroundColor" type="color" value="#f4f6f8" aria-label="Pilih warna background">
+          <button id="saveBackgroundBtn" type="button">Simpan Background</button>
+          <button id="resetBackgroundBtn" class="secondary" type="button">Kembalikan Default</button>
+        </div>
+      </section>
     </section>
 
-    <footer>Versi percobaan. Jangan gunakan untuk transaksi sebenarnya sebelum hak akses Admin/Petugas dan Security Rules final selesai.</footer>
+    <footer>Tajribah • Akses dibatasi berdasarkan akun yang sudah ditentukan.</footer>
   </main>
 
   <script type="module">
@@ -85,12 +161,12 @@
       getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
     } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
     import {
-      getDatabase, ref, push, set, query, limitToLast, onValue
+      getDatabase, ref, push, set, query, limitToLast, onValue, get
     } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
-    // GANTI NILAI apiKey dengan apiKey persis dari Firebase Console → Project settings → Your apps → Config.
+    // Pastikan konfigurasi ini berasal dari Firebase Project yang dipakai aplikasi Tajribah.
     const firebaseConfig = {
-      apiKey: "AIzaSyBA8Q7UFCPd_2zR8-H3JNhA5G8BT2tKk5c",
+      apiKey: "TEMPEL_API_KEY_FIREBASE_DI_SINI",
       authDomain: "cilok-d6474.firebaseapp.com",
       databaseURL: "https://cilok-d6474-default-rtdb.asia-southeast1.firebasedatabase.app",
       projectId: "cilok-d6474",
@@ -99,15 +175,28 @@
       appId: "1:874968408533:web:4693b31cd7e277b2e59d5c"
     };
 
+    // UID yang sudah diberikan. UID, bukan nama/email tampilan, yang dipakai untuk menentukan role.
+    const ADMIN_UID = "kOYfhlF5bAMINcLwEH1xBy8yYJm2";
+    const PETUGAS_UID = "gPBQSnKv1GQRcWKal1pRnPZsDoq2";
+
     const $ = (id) => document.getElementById(id);
     const statusBox = $("status");
-    const showStatus = (message, kind = "") => {
+    let currentRole = null;
+    let stopMessages = null;
+
+    function showStatus(message, kind = "") {
       statusBox.textContent = message;
       statusBox.className = "status" + (kind ? " " + kind : "");
-    };
+    }
+
+    function roleFor(uid) {
+      if (uid === ADMIN_UID) return "admin";
+      if (uid === PETUGAS_UID) return "petugas";
+      return null; // Akun yang tidak terdaftar ditolak, bukan otomatis menjadi petugas.
+    }
 
     if (!firebaseConfig.apiKey || firebaseConfig.apiKey.includes("TEMPEL_")) {
-      showStatus("Konfigurasi belum lengkap: isi apiKey dari Firebase Console terlebih dahulu.", "error");
+      showStatus("Konfigurasi belum lengkap. Tempel apiKey dari Firebase Console → Project settings → Your apps → Config.", "error");
       throw new Error("Firebase apiKey belum diisi.");
     }
 
@@ -122,7 +211,6 @@
       try {
         await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
         $("password").value = "";
-        showStatus("Login berhasil.", "ok");
       } catch (error) {
         showStatus("Login gagal: " + error.message, "error");
       } finally {
@@ -131,75 +219,163 @@
     });
 
     $("logoutBtn").addEventListener("click", async () => {
-      try { await signOut(auth); showStatus("Kamu sudah logout."); }
-      catch (error) { showStatus("Logout gagal: " + error.message, "error"); }
+      try { await signOut(auth); }
+      catch (error) { showStatus("Gagal keluar: " + error.message, "error"); }
     });
 
     $("messageForm").addEventListener("submit", async (event) => {
       event.preventDefault();
       const user = auth.currentUser;
-      if (!user) return showStatus("Silakan login terlebih dahulu.", "error");
-      const text = $("messageText").value.trim();
-      if (!text) return;
+      if (!user || !currentRole) {
+        showStatus("Sesi login tidak valid. Silakan login kembali.", "error");
+        return;
+      }
+      const message = $("messageText").value.trim();
+      if (!message) return;
+
       $("saveBtn").disabled = true;
       try {
-        const newRef = push(ref(db, "ujiPesan"));
-        await set(newRef, {
-          pesan: text,
+        const messageRef = push(ref(db, "tajribahPesan"));
+        await set(messageRef, {
+          pesan: message,
           uid: user.uid,
           email: user.email || "",
+          role: currentRole,
           dibuatPada: Date.now()
         });
         $("messageText").value = "";
-        showStatus("Data berhasil disimpan ke Realtime Database.", "ok");
+        showStatus("Pesan berhasil dikirim.", "ok");
       } catch (error) {
-        showStatus("Gagal menyimpan data: " + error.message + "\nPeriksa Security Rules pada jalur /ujiPesan.", "error");
+        showStatus("Pesan gagal disimpan: " + error.message + ". Periksa Realtime Database Rules.", "error");
       } finally {
         $("saveBtn").disabled = false;
       }
     });
 
-    let stopMessages = null;
-    function loadMessages() {
-      if (stopMessages) stopMessages();
-      const messagesQuery = query(ref(db, "ujiPesan"), limitToLast(30));
-      stopMessages = onValue(messagesQuery, (snapshot) => {
-        const data = snapshot.val() || {};
-        const entries = Object.entries(data).reverse();
-        $("messages").innerHTML = "";
-        if (!entries.length) {
-          $("messages").innerHTML = '<p class="muted">Belum ada pesan percobaan.</p>';
-          return;
-        }
-        for (const [key, item] of entries) {
-          const div = document.createElement("div");
-          div.className = "message";
-          const body = document.createElement("div");
-          body.textContent = item.pesan || "(tanpa pesan)";
-          const meta = document.createElement("small");
-          meta.textContent = (item.email || "Pengguna") + " • " +
-            (item.dibuatPada ? new Date(item.dibuatPada).toLocaleString("id-ID") : key);
-          div.append(body, meta);
-          $("messages").append(div);
-        }
-      }, (error) => showStatus("Gagal membaca data: " + error.message, "error"));
+    function renderMessages(data) {
+      const container = $("messages");
+      container.replaceChildren();
+      const entries = Object.entries(data || {}).sort((a, b) =>
+        (Number(b[1]?.dibuatPada) || 0) - (Number(a[1]?.dibuatPada) || 0)
+      ).slice(0, 50);
+
+      if (!entries.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Belum ada pesan. Silakan kirim pesan pertama.";
+        container.append(empty);
+        return;
+      }
+
+      for (const [key, item] of entries) {
+        const card = document.createElement("article");
+        card.className = "message";
+        const body = document.createElement("div");
+        body.className = "message-text";
+        body.textContent = item?.pesan || "(Pesan kosong)";
+        const meta = document.createElement("small");
+        const date = item?.dibuatPada ? new Date(item.dibuatPada).toLocaleString("id-ID") : key;
+        meta.textContent = `${item?.email || "Pengguna"} • ${item?.role === "admin" ? "Admin" : "Petugas"} • ${date}`;
+        card.append(body, meta);
+        container.append(card);
+      }
     }
 
-    $("refreshBtn").addEventListener("click", loadMessages);
+    function startMessages() {
+      if (stopMessages) stopMessages();
+      const messagesQuery = query(ref(db, "tajribahPesan"), limitToLast(50));
+      stopMessages = onValue(messagesQuery, (snapshot) => {
+        renderMessages(snapshot.val());
+      }, (error) => showStatus("Tidak bisa membaca pesan: " + error.message, "error"));
+    }
 
-    onAuthStateChanged(auth, (user) => {
-      $("loginCard").classList.toggle("hidden", !!user);
-      $("appCard").classList.toggle("hidden", !user);
-      if (user) {
-        $("who").textContent = user.email + " • UID: " + user.uid;
-        showStatus("Terhubung sebagai " + user.email, "ok");
-        loadMessages();
-      } else {
-        if (stopMessages) { stopMessages(); stopMessages = null; }
-        $("who").textContent = "";
-        $("messages").innerHTML = '<p class="muted">Login untuk melihat data.</p>';
-        showStatus("Belum login. Silakan masuk menggunakan akun Firebase.");
+    $("refreshBtn").addEventListener("click", async () => {
+      try {
+        const snapshot = await get(query(ref(db, "tajribahPesan"), limitToLast(50)));
+        renderMessages(snapshot.val());
+        showStatus("Daftar pesan diperbarui.", "ok");
+      } catch (error) {
+        showStatus("Gagal memuat pesan: " + error.message, "error");
       }
+    });
+
+    async function loadBackground() {
+      try {
+        const snapshot = await get(ref(db, "tajribahPengaturan/backgroundColor"));
+        const color = snapshot.val();
+        if (typeof color === "string" && /^#[0-9a-fA-F]{6}$/.test(color)) {
+          document.body.style.backgroundColor = color;
+          $("backgroundColor").value = color;
+        }
+      } catch (error) {
+        showStatus("Background belum dapat dimuat: " + error.message, "error");
+      }
+    }
+
+    $("saveBackgroundBtn").addEventListener("click", async () => {
+      if (currentRole !== "admin") return;
+      const color = $("backgroundColor").value;
+      $("saveBackgroundBtn").disabled = true;
+      try {
+        await set(ref(db, "tajribahPengaturan/backgroundColor"), color);
+        document.body.style.backgroundColor = color;
+        showStatus("Background berhasil disimpan.", "ok");
+      } catch (error) {
+        showStatus("Background gagal disimpan: " + error.message + ". Periksa Rules Firebase.", "error");
+      } finally {
+        $("saveBackgroundBtn").disabled = false;
+      }
+    });
+
+    $("resetBackgroundBtn").addEventListener("click", async () => {
+      if (currentRole !== "admin") return;
+      const defaultColor = "#f4f6f8";
+      $("backgroundColor").value = defaultColor;
+      $("saveBackgroundBtn").disabled = true;
+      try {
+        await set(ref(db, "tajribahPengaturan/backgroundColor"), defaultColor);
+        document.body.style.backgroundColor = defaultColor;
+        showStatus("Background dikembalikan ke warna default.", "ok");
+      } catch (error) {
+        showStatus("Gagal mengubah background: " + error.message, "error");
+      } finally {
+        $("saveBackgroundBtn").disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (stopMessages) { stopMessages(); stopMessages = null; }
+      currentRole = null;
+
+      if (!user) {
+        $("loginCard").classList.remove("hidden");
+        $("appCard").classList.add("hidden");
+        $("messages").replaceChildren();
+        showStatus("Silakan login menggunakan akun yang sudah terdaftar.");
+        return;
+      }
+
+      const role = roleFor(user.uid);
+      if (!role) {
+        showStatus("Akun ini belum diberi akses ke Tajribah. Silakan hubungi Admin.", "error");
+        await signOut(auth);
+        return;
+      }
+
+      currentRole = role;
+      $("loginCard").classList.add("hidden");
+      $("appCard").classList.remove("hidden");
+      $("userEmail").textContent = user.email || "Pengguna";
+      $("roleBadge").textContent = role === "admin" ? "ADMIN" : "PETUGAS";
+      $("roleBadge").className = "role" + (role === "admin" ? " admin" : "");
+      $("roleDescription").textContent = role === "admin"
+        ? "Anda dapat mengelola pesan dan pengaturan background."
+        : "Anda dapat mengirim pesan dan melihat daftar pesan.";
+      $("adminSettings").classList.toggle("hidden", role !== "admin");
+
+      showStatus("Login berhasil. Selamat datang di Tajribah.", "ok");
+      startMessages();
+      await loadBackground();
     });
   </script>
 </body>
