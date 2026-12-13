@@ -1,94 +1,188 @@
+
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f6f8">
+
   <title>Aplikasi Kasir</title>
-  <link rel="stylesheet" href="./css/style.css">
+
+  <!-- CSS berada langsung di root repository -->
+  <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
   <main class="shell">
+
+    <!-- HALAMAN LOGIN -->
     <section id="login-view" class="login-card">
       <div class="brand-mark">K</div>
+
       <p class="eyebrow">SISTEM KASIR</p>
       <h1>Selamat datang</h1>
-      <p class="muted">Masuk menggunakan akun yang sudah terdaftar.</p>
+      <p class="muted">
+        Masuk menggunakan akun yang sudah terdaftar.
+      </p>
 
       <form id="login-form">
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="username" required placeholder="nama@email.com">
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+          placeholder="nama@email.com"
+        >
 
         <label for="password">Kata sandi</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi">
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="Masukkan kata sandi"
+        >
 
-        <p id="login-error" class="error" role="alert" hidden></p>
-        <button id="login-button" class="primary-button" type="submit">Masuk</button>
+        <p
+          id="login-error"
+          class="error"
+          role="alert"
+          hidden
+        ></p>
+
+        <button
+          id="login-button"
+          class="primary-button"
+          type="submit"
+        >
+          Masuk
+        </button>
       </form>
-      <p class="footnote">Akses aplikasi dilindungi Firebase Authentication dan Realtime Database Rules.</p>
+
+      <p class="footnote">
+        Akses aplikasi dilindungi Firebase Authentication
+        dan Realtime Database Rules.
+      </p>
     </section>
 
+
+    <!-- DASHBOARD -->
     <section id="app-view" class="app-view" hidden>
+
       <header class="topbar">
         <div>
           <p class="eyebrow">SISTEM KASIR</p>
           <h1>Dashboard</h1>
         </div>
-        <button id="logout-button" class="secondary-button" type="button">Keluar</button>
+
+        <button
+          id="logout-button"
+          class="secondary-button"
+          type="button"
+        >
+          Keluar
+        </button>
       </header>
 
+
+      <!-- INFORMASI PENGGUNA -->
       <section class="welcome-panel">
         <div>
           <p class="muted">Anda masuk sebagai</p>
           <h2 id="user-role">—</h2>
           <p id="user-email" class="muted"></p>
         </div>
-        <span id="connection-status" class="status-pill">Memeriksa sesi</span>
+
+        <span
+          id="connection-status"
+          class="status-pill"
+        >
+          Memeriksa sesi
+        </span>
       </section>
 
+
+      <!-- MENU UTAMA -->
       <section class="section-heading">
         <div>
           <p class="eyebrow">MENU UTAMA</p>
           <h2>Modul aplikasi</h2>
         </div>
-        <p class="muted small">Fitur akan dikembangkan bertahap.</p>
+
+        <p class="muted small">
+          Fitur akan dikembangkan bertahap.
+        </p>
       </section>
 
+
       <div class="module-grid">
+
         <article class="module-card">
           <div class="module-icon">▣</div>
           <h3>Kasir</h3>
           <p>Modul transaksi penjualan.</p>
-          <span class="coming-soon">Tahap berikutnya</span>
+          <span class="coming-soon">
+            Tahap berikutnya
+          </span>
         </article>
+
         <article class="module-card">
           <div class="module-icon">▤</div>
           <h3>Produk</h3>
           <p>Master produk, kategori, dan harga.</p>
-          <span class="coming-soon">Tahap berikutnya</span>
+          <span class="coming-soon">
+            Tahap berikutnya
+          </span>
         </article>
+
         <article class="module-card">
           <div class="module-icon">▦</div>
           <h3>Persediaan</h3>
           <p>Stok, barang masuk, dan retur.</p>
-          <span class="coming-soon">Tahap berikutnya</span>
+          <span class="coming-soon">
+            Tahap berikutnya
+          </span>
         </article>
+
         <article class="module-card">
           <div class="module-icon">▥</div>
           <h3>Laporan</h3>
           <p>Rekap penjualan dan keuangan.</p>
-          <span class="coming-soon">Tahap berikutnya</span>
+          <span class="coming-soon">
+            Tahap berikutnya
+          </span>
         </article>
+
       </div>
 
+
+      <!-- INFORMASI FIREBASE -->
       <section class="foundation-note">
         <h3>Fondasi akses database</h3>
-        <p>Admin dan Petugas dapat menulis pada <strong>SI_A–SI_M</strong>. Petugas hanya dapat membaca <strong>SI_N–SI_Z</strong>. Firebase Rules tetap menjadi pengaman utama; pembatasan di aplikasi hanya untuk tampilan dan kenyamanan.</p>
+
+        <p>
+          Admin dan Petugas dapat menulis pada
+          <strong>SI_A–SI_M</strong>.
+          Petugas hanya dapat membaca
+          <strong>SI_N–SI_Z</strong>.
+          Firebase Rules menjadi pengaman utama.
+        </p>
       </section>
-      <footer class="footer">Aplikasi Kasir · Fondasi awal</footer>
+
+
+      <footer class="footer">
+        Aplikasi Kasir · Fondasi awal
+      </footer>
+
     </section>
+
   </main>
 
-  <script type="module" src="./js/app.js"></script>
+  <!-- JavaScript berada langsung di root repository -->
+  <script type="module" src="./app.js"></script>
+
 </body>
 </html>
