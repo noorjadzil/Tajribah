@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --ink: #182230;
+  --muted: #667085;
+  --line: #e4e7ec;
+  --surface: #ffffff;
+  --page: #f5f6f8;
+  --accent: #2457c5;
+  --accent-dark: #1946a3;
+  --danger: #b42318;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button, input { font: inherit; }
+.shell { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 48px 0; }
+.login-card {
+  width: min(100%, 420px); margin: 5vh auto 0; padding: 34px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(16, 24, 40, .06);
+}
+.brand-mark {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 24px;
+  border-radius: 12px; background: #eaf0ff; color: var(--accent); font-weight: 800; font-size: 22px;
+}
+.eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -.04em; }
+h2 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
+h3 { margin: 0; font-size: 16px; }
+.muted { color: var(--muted); }
+.login-card > .muted { margin: 10px 0 28px; line-height: 1.55; }
+label { display: block; margin: 17px 0 7px; font-size: 13px; font-weight: 650; }
+input {
+  display: block; width: 100%; padding: 12px 13px; border: 1px solid #d0d5dd;
+  border-radius: 9px; outline: none; background: white; color: var(--ink);
+}
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(36,87,197,.12); }
+.primary-button, .secondary-button {
+  border: 0; border-radius: 9px; padding: 11px 16px; cursor: pointer; font-weight: 700;
+}
+.primary-button { width: 100%; margin-top: 22px; color: white; background: var(--accent); }
+.primary-button:hover { background: var(--accent-dark); }
+.primary-button:disabled { opacity: .6; cursor: wait; }
+.secondary-button { background: white; border: 1px solid var(--line); color: var(--ink); }
+.error { color: var(--danger); font-size: 13px; line-height: 1.45; }
+.footnote { margin: 22px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.app-view { padding-bottom: 24px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.welcome-panel {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 15px;
+}
+.welcome-panel .muted { margin: 0 0 6px; font-size: 13px; }
+.welcome-panel h2 { margin-bottom: 5px; }
+.status-pill { padding: 7px 11px; border-radius: 999px; background: #ecfdf3; color: #027a48; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 34px 0 16px; }
+.section-heading .small { margin: 0; font-size: 12px; }
+.module-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.module-card { min-height: 175px; padding: 19px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.module-icon { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 19px; border-radius: 10px; background: #f0f4ff; color: var(--accent); font-size: 20px; }
+.module-card p { min-height: 38px; margin: 8px 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.coming-soon { color: #475467; font-size: 11px; font-weight: 700; }
+.foundation-note { margin-top: 22px; padding: 19px 21px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcfe; }
+.foundation-note p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.footer { padding-top: 24px; color: #98a2b3; font-size: 11px; text-align: center; }
+@media (max-width: 760px) {
+  .shell { padding: 24px 0; }
+  .module-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-heading { align-items: start; flex-direction: column; }
+}
+@media (max-width: 420px) {
+  .login-card { padding: 25px 21px; }
+  .module-grid { grid-template-columns: 1fr; }
+  .welcome-panel { align-items: start; flex-direction: column; }
+}
