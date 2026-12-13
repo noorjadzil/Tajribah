@@ -1,169 +1,94 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tajribah — Pesan</title>
-<style>
-:root{--bg:#f4f6f8;--ink:#202833;--muted:#687381;--line:#e4e8ed;--primary:#263f5b;--soft:#edf2f7}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{width:min(850px,calc(100% - 28px));margin:32px auto}header{margin-bottom:20px}
-h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 12px}.sub,.muted{color:var(--muted)}.sub{margin:4px 0}
-.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px;margin:15px 0;box-shadow:0 6px 22px #1822300a}
-label{display:block;font-weight:650;margin:12px 0 6px}input,textarea{width:100%;border:1px solid #cbd3dc;border-radius:9px;padding:11px 12px;font:inherit}
-textarea{min-height:100px;resize:vertical}button{border:0;border-radius:9px;padding:10px 15px;background:var(--primary);color:#fff;font:650 14px system-ui;cursor:pointer}
-button.secondary{background:var(--soft);color:var(--primary)}button:disabled{opacity:.55;cursor:not-allowed}
-.actions,.topline,.identity,.colorrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions{margin-top:14px}.topline{justify-content:space-between}
-.status{padding:11px 13px;border-radius:9px;background:#edf2f8;color:#29435f;margin:12px 0;overflow-wrap:anywhere}.status.error{background:#fff0ef;color:#a52b2b}.status.ok{background:#edf8f0;color:#176b3a}
-.hidden{display:none!important}.role{font-size:12px;font-weight:750;padding:3px 9px;border-radius:99px;background:#edf2f8;color:#29435f}.role.admin{background:#eaf5ed;color:#176b3a}
-.message{border:1px solid var(--line);border-radius:10px;padding:13px;margin:9px 0}.message-body{white-space:pre-wrap;overflow-wrap:anywhere}.message small{display:block;color:var(--muted);margin-top:6px}
-.empty{border:1px dashed #cbd3dc;border-radius:10px;padding:18px;text-align:center;color:var(--muted)}
-hr{border:0;border-top:1px solid var(--line);margin:18px 0}input[type=color]{width:55px;height:42px;padding:3px;cursor:pointer}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:16px 0 28px}
-@media(max-width:560px){.wrap{margin:20px auto}.card{padding:16px}h1{font-size:24px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Aplikasi Kasir</title>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-<main class="wrap">
-<header><h1>Tajribah</h1><p class="sub">Papan pesan bersama</p></header>
-<div id="status" class="status">Memeriksa konfigurasi Firebase…</div>
+  <main class="shell">
+    <section id="login-view" class="login-card">
+      <div class="brand-mark">K</div>
+      <p class="eyebrow">SISTEM KASIR</p>
+      <h1>Selamat datang</h1>
+      <p class="muted">Masuk menggunakan akun yang sudah terdaftar.</p>
 
-<section id="loginCard" class="card">
-<h2>Login</h2>
-<p class="muted">Masuk menggunakan akun yang sudah dibuat di Firebase Authentication.</p>
-<form id="loginForm">
-<label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
-<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
-<div class="actions"><button id="loginBtn" type="submit">Login</button></div>
-</form>
-</section>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username" required placeholder="nama@email.com">
 
-<section id="appCard" class="card hidden">
-<div class="topline">
-<div class="identity"><strong id="who"></strong><span id="roleBadge" class="role"></span></div>
-<button id="logoutBtn" class="secondary" type="button">Logout</button>
-</div>
-<hr>
-<h2>Kirim Pesan</h2>
-<form id="messageForm">
-<label for="messageText">Pesan</label>
-<textarea id="messageText" maxlength="500" required placeholder="Tulis pesan…"></textarea>
-<div class="actions"><button id="saveBtn" type="submit">Kirim Pesan</button></div>
-</form>
-<div class="topline" style="margin-top:24px"><h2>Daftar Pesan</h2><button id="refreshBtn" class="secondary" type="button">Muat ulang</button></div>
-<div id="messages"><div class="empty">Memuat pesan…</div></div>
+        <label for="password">Kata sandi</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi">
 
-<section id="adminSettings" class="hidden">
-<hr><h2>Pengaturan Admin — Background</h2>
-<p class="muted">Hanya Admin yang dapat mengganti warna latar belakang.</p>
-<div class="colorrow"><input id="backgroundColor" type="color" value="#f4f6f8" aria-label="Warna background"><button id="saveBackgroundBtn" type="button">Simpan Background</button><button id="resetBackgroundBtn" class="secondary" type="button">Reset</button></div>
-</section>
-</section>
-<footer>Tajribah</footer>
-</main>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button id="login-button" class="primary-button" type="submit">Masuk</button>
+      </form>
+      <p class="footnote">Akses aplikasi dilindungi Firebase Authentication dan Realtime Database Rules.</p>
+    </section>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import {getDatabase,ref,push,set,query,limitToLast,onValue,get} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+    <section id="app-view" class="app-view" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SISTEM KASIR</p>
+          <h1>Dashboard</h1>
+        </div>
+        <button id="logout-button" class="secondary-button" type="button">Keluar</button>
+      </header>
 
-// API Key harus diisi dari Firebase Console > Project settings > Your apps > Config.
-const firebaseConfig={
-  apiKey:"AIzaSyBA8Q7UFCPd_2zR8-H3JNhA5G8BT2tKk5c",
-  authDomain:"cilok-d6474.firebaseapp.com",
-  databaseURL:"https://cilok-d6474-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId:"cilok-d6474",
-  storageBucket:"cilok-d6474.firebasestorage.app",
-  messagingSenderId:"874968408533",
-  appId:"1:874968408533:web:4693b31cd7e277b2e59d5c"
-};
+      <section class="welcome-panel">
+        <div>
+          <p class="muted">Anda masuk sebagai</p>
+          <h2 id="user-role">—</h2>
+          <p id="user-email" class="muted"></p>
+        </div>
+        <span id="connection-status" class="status-pill">Memeriksa sesi</span>
+      </section>
 
-// UID Admin dan Petugas yang telah diberikan.
-const ADMIN_UID="kOYfhlF5bAMINcLwEH1xBy8yYJm2";
-const PETUGAS_UID="gPBQSnKv1GQRcWKal1pRnPZsDoq2";
-const $=id=>document.getElementById(id);
-const statusBox=$("status");
-let role=null,stopMessages=null;
-function status(message,type=""){statusBox.textContent=message;statusBox.className="status"+(type?" "+type:"")}
-function roleOf(uid){if(uid===ADMIN_UID)return"admin";if(uid===PETUGAS_UID)return"petugas";return null}
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">MENU UTAMA</p>
+          <h2>Modul aplikasi</h2>
+        </div>
+        <p class="muted small">Fitur akan dikembangkan bertahap.</p>
+      </section>
 
-if(!firebaseConfig.apiKey||firebaseConfig.apiKey.includes("TEMPEL_")){
-  status("Konfigurasi belum lengkap: tempel API Key Firebase pada firebaseConfig.apiKey.","error");
-  throw new Error("Firebase API Key belum diisi");
-}
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
+      <div class="module-grid">
+        <article class="module-card">
+          <div class="module-icon">▣</div>
+          <h3>Kasir</h3>
+          <p>Modul transaksi penjualan.</p>
+          <span class="coming-soon">Tahap berikutnya</span>
+        </article>
+        <article class="module-card">
+          <div class="module-icon">▤</div>
+          <h3>Produk</h3>
+          <p>Master produk, kategori, dan harga.</p>
+          <span class="coming-soon">Tahap berikutnya</span>
+        </article>
+        <article class="module-card">
+          <div class="module-icon">▦</div>
+          <h3>Persediaan</h3>
+          <p>Stok, barang masuk, dan retur.</p>
+          <span class="coming-soon">Tahap berikutnya</span>
+        </article>
+        <article class="module-card">
+          <div class="module-icon">▥</div>
+          <h3>Laporan</h3>
+          <p>Rekap penjualan dan keuangan.</p>
+          <span class="coming-soon">Tahap berikutnya</span>
+        </article>
+      </div>
 
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("loginBtn").disabled=true;status("Sedang login…");
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("password").value=""}
- catch(err){status("Login gagal: "+err.message,"error")}
- finally{$("loginBtn").disabled=false}
-});
-$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth)}catch(err){status("Logout gagal: "+err.message,"error")}});
+      <section class="foundation-note">
+        <h3>Fondasi akses database</h3>
+        <p>Admin dan Petugas dapat menulis pada <strong>SI_A–SI_M</strong>. Petugas hanya dapat membaca <strong>SI_N–SI_Z</strong>. Firebase Rules tetap menjadi pengaman utama; pembatasan di aplikasi hanya untuk tampilan dan kenyamanan.</p>
+      </section>
+      <footer class="footer">Aplikasi Kasir · Fondasi awal</footer>
+    </section>
+  </main>
 
-$("messageForm").addEventListener("submit",async e=>{
- e.preventDefault();const user=auth.currentUser,text=$("messageText").value.trim();
- if(!user||!role){status("Silakan login kembali.","error");return}
- if(!text)return;
- $("saveBtn").disabled=true;
- try{
-  await set(push(ref(db,"tajribahPesan")),{pesan:text,uid:user.uid,email:user.email||"",role,dibuatPada:Date.now()});
-  $("messageText").value="";status("Pesan berhasil dikirim.","ok");
- }catch(err){status("Gagal mengirim pesan: "+err.message+". Periksa Firebase Rules.","error")}
- finally{$("saveBtn").disabled=false}
-});
-
-function showMessages(data){
- const box=$("messages");box.replaceChildren();
- const rows=Object.entries(data||{}).sort((a,b)=>(Number(b[1]?.dibuatPada)||0)-(Number(a[1]?.dibuatPada)||0)).slice(0,50);
- if(!rows.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Belum ada pesan.";box.append(empty);return}
- for(const [key,item] of rows){
-  const article=document.createElement("article");article.className="message";
-  const body=document.createElement("div");body.className="message-body";body.textContent=item?.pesan||"(Pesan kosong)";
-  const meta=document.createElement("small");meta.textContent=(item?.email||"Pengguna")+" • "+(item?.role==="admin"?"Admin":"Petugas")+" • "+(item?.dibuatPada?new Date(item.dibuatPada).toLocaleString("id-ID"):key);
-  article.append(body,meta);box.append(article);
- }
-}
-function listenMessages(){
- if(stopMessages)stopMessages();
- stopMessages=onValue(query(ref(db,"tajribahPesan"),limitToLast(50)),snap=>showMessages(snap.val()),err=>status("Gagal membaca pesan: "+err.message,"error"));
-}
-$("refreshBtn").addEventListener("click",async()=>{
- try{const snap=await get(query(ref(db,"tajribahPesan"),limitToLast(50)));showMessages(snap.val());status("Pesan diperbarui.","ok")}
- catch(err){status("Gagal memuat pesan: "+err.message,"error")}
-});
-
-async function loadBackground(){
- try{
-  const snap=await get(ref(db,"tajribahPengaturan/backgroundColor")),color=snap.val();
-  if(typeof color==="string"&&/^#[0-9a-fA-F]{6}$/.test(color)){$("backgroundColor").value=color;document.body.style.backgroundColor=color}
- }catch(err){status("Tidak dapat memuat background: "+err.message,"error")}
-}
-async function saveBackground(color){
- if(role!=="admin")return;
- try{await set(ref(db,"tajribahPengaturan/backgroundColor"),color);document.body.style.backgroundColor=color;status("Background berhasil disimpan.","ok")}
- catch(err){status("Gagal menyimpan background: "+err.message+". Periksa Rules Firebase.","error")}
-}
-$("saveBackgroundBtn").addEventListener("click",()=>saveBackground($("backgroundColor").value));
-$("resetBackgroundBtn").addEventListener("click",()=>{$("backgroundColor").value="#f4f6f8";saveBackground("#f4f6f8")});
-
-onAuthStateChanged(auth,async user=>{
- if(stopMessages){stopMessages();stopMessages=null}role=null;
- if(!user){
-  $("loginCard").classList.remove("hidden");$("appCard").classList.add("hidden");
-  $("messages").replaceChildren();status("Silakan login.");return;
- }
- const detectedRole=roleOf(user.uid);
- if(!detectedRole){status("Akun ini belum diberi akses. Hubungi Admin.","error");await signOut(auth);return}
- role=detectedRole;
- $("loginCard").classList.add("hidden");$("appCard").classList.remove("hidden");
- $("who").textContent=user.email||"Pengguna";
- $("roleBadge").textContent=role==="admin"?"ADMIN":"PETUGAS";
- $("roleBadge").className="role"+(role==="admin"?" admin":"");
- $("adminSettings").classList.toggle("hidden",role!=="admin");
- status("Login berhasil sebagai "+(role==="admin"?"Admin":"Petugas"),"ok");
- listenMessages();await loadBackground();
-});
-</script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
